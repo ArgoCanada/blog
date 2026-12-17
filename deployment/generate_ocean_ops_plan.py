@@ -14,5 +14,6 @@ df['PROGRAM'] = [program_map.loc[inst, 'program'] for inst in df['INSTITUTE']]
 df['SENSOR_MODEL'] = [serial_map.loc[s.split('-')[0], 'sensor_model'] for s in df['SERIAL NUMBER']]
 df['SERIAL NUMBER'] = [sn.replace('TWR-', '') for sn in df['SERIAL NUMBER']]
 
+df = df.sort_values(by=['DEPLOYMENT DATE'])
 now = pd.Timestamp('now', tz='utc')
 df.to_csv(f'OceanOps/canada_deployment_plan_{now.year}-{now.month:02d}-{now.day:02d}T{now.hour:02d}{now.minute:02d}{now.second:02d}.csv', index=False, float_format='%.16g')
